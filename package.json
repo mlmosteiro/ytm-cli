@@ -1,0 +1,20 @@
+{
+  "name": "youtube-list",
+  "version": "1.1.0",
+  "description": "CLI para gestionar likes de YouTube Music (login, like, verify) con Playwright",
+  "main": "ytm.js",
+  "bin": {
+    "ytm": "ytm.js"
+  },
+  "scripts": {
+    "ytm": "node ytm.js",
+    "help": "node ytm.js help"
+  },
+  "keywords": ["youtube-music", "playwright", "likes", "cli"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.65.0"
+  }
+}
