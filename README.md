@@ -68,18 +68,41 @@ ytm relike PLxxxx --order=playlist
 ytm like ids.txt            # fichero con IDs o URLs, una por linea
 ```
 
-## Estructura del repositorio
+## Uso con un agente de codigo
 
+Puedes delegar el manejo del CLI en tu agente de codigo (Claude Code, OpenCode, Cursor...). Solo hay una cosa que no puede hacer por ti: el login, porque requiere tu contrasena y tu 2FA en el navegador.
+
+### Preparacion (a mano, una vez por cuenta)
+
+```bash
+npm install && npm link
+ytm login --profile=~/.ytm/micuenta
 ```
-ytm-cli/
-├── ytm.js                el CLI (autocontenido)
-├── package.json
-├── README.md
-├── dev/                  scripts del desarrollo original (no necesarios para usar el CLI)
-│   ├── output/           jsons, csvs y logs generados por los runs
-│   └── screenshots/     capturas de depuracion
-└── raspberry/           scripts ajenos al CLI (rescate de una SD de Raspberry Pi)
-```
+
+### Lo que si puede hacer el agente
+
+| Peticion tipica | Comando |
+|---|---|
+| "mira que falta por likear en esta playlist" | `ytm status <URL>` |
+| "ensayalo sin tocar nada" | `ytm like <URL> --dry-run` |
+| "dale like a lo que falte" | `ytm like <URL>` |
+| "quiero Me gusta en el orden de la playlist" | `ytm relike <URL> --order=playlist` |
+| "quita los likes de esa lista" | `ytm unlike <URL>` |
+
+### Flujo recomendado
+
+1. `ytm status <URL>`: solo lectura, sin riesgo
+2. `ytm <comando> --dry-run`: ver que haria antes de que toque nada
+3. Comando real y `ytm status` al terminar para confirmar el resultado
+
+### Precauciones si eres el agente
+
+- `unlike` quita likes de verdad: pide confirmacion antes de ejecutarlo
+- `relike` renueva la fecha de todas las piezas de la lista: solo con orden expresa del usuario
+- `LM` es la lista "Me gusta" de la cuenta: maximo cuidado
+- Empieza siempre por `status` o `--dry-run`, nunca directamente por un comando que escriba
+- Si aparece "no hay sesion guardada", para y pide al usuario que ejecute `ytm login`
+- Los reportes `.json` / `.csv` se escriben en la carpeta actual: usalos para responder con datos reales
 
 ## Notas
 
