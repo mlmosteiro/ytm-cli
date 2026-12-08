@@ -68,6 +68,19 @@ ytm relike PLxxxx --order=playlist
 ytm like ids.txt            # fichero con IDs o URLs, una por linea
 ```
 
+## Estructura del repositorio
+
+```
+ytm-cli/
+├── ytm.js                el CLI (autocontenido)
+├── package.json
+├── README.md
+├── dev/                  scripts del desarrollo original (no necesarios para usar el CLI)
+│   ├── output/           jsons, csvs y logs generados por los runs
+│   └── screenshots/     capturas de depuracion
+└── raspberry/           scripts ajenos al CLI (rescate de una SD de Raspberry Pi)
+```
+
 ## Notas
 
 - `like` a veces no persiste desde la fila de la lista: YouTube lo muestra en verde pero al recargar no esta. Por eso el comando hace un repaso automatico por pagina de lo que se le haya resistido. Con `--row` te saltas el repaso; con `--page` lo haces todo lento y seguro.
