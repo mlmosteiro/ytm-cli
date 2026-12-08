@@ -1,6 +1,6 @@
 {
   "name": "ytm-cli",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "CLI para gestionar likes de YouTube Music (login, like, verify) con Playwright",
   "main": "ytm.js",
   "bin": {
